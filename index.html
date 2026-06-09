@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>尚马AI Agent课程大纲</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#f0f2f5;color:#1a2332;padding:30px 15px;line-height:1.7}
+.container{max-width:1100px;margin:0 auto}
+.mh{text-align:center;padding:50px 30px 40px;background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-radius:18px;margin-bottom:40px;box-shadow:0 15px 50px rgba(15,52,96,0.3)}
+.mh h1{font-size:2.6em;font-weight:900;color:#fff;letter-spacing:3px}
+.mh .s{color:rgba(255,255,255,0.7);margin-top:10px;font-size:1em;letter-spacing:1px}
+.mh .b{display:inline-block;margin-top:15px;padding:7px 25px;background:linear-gradient(135deg,#00c6ff,#0072ff);border-radius:30px;color:#fff;font-weight:500;font-size:.9em;box-shadow:0 4px 15px rgba(0,114,255,0.4)}
+.ph{border-radius:14px;margin-bottom:35px;overflow:hidden;box-shadow:0 6px 25px rgba(0,0,0,0.08)}
+.phh{display:flex;align-items:center;gap:14px;padding:22px 28px}
+.phh .n{width:120px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4em;font-weight:900;color:#fff;flex-shrink:0;background:rgba(255,255,255,0.2)}
+.phh .t{font-size:1.5em;font-weight:700;color:#fff;letter-spacing:1px;white-space:nowrap}
+.phg{padding:8px 28px 12px;font-size:.86em;color:#fff;font-weight:500;letter-spacing:.5px}
+.p1 .phg{background:linear-gradient(90deg,#764ba2,#8e5cc7)}
+.p2 .phg{background:linear-gradient(90deg,#d6336c,#e74c8a)}
+.p3 .phg{background:linear-gradient(90deg,#0d6efd,#4d94ff)}
+.p4 .phg{background:linear-gradient(90deg,#198754,#2dab72)}
+.phb{padding:25px 28px 30px;background:#fff}
+h2{font-size:1.18em;margin:18px 0 10px;padding-bottom:5px;border-bottom:2px solid #e8ecf1;color:#1a2332}
+h3{font-size:1.03em;margin:12px 0 6px;color:#2c3e50;font-weight:600}
+ul{list-style:none;padding-left:5px;margin:3px 0 8px}
+ul li{position:relative;padding:2px 0 2px 17px;font-size:.91em;color:#444}
+ul li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:#667eea;opacity:.6}
+p{margin:5px 0;font-size:.91em;color:#555}
+code{background:#f0f2f5;padding:1px 5px;border-radius:3px;font-size:.87em;color:#c0392b}
+pre{background:#f5f6fa;padding:12px;border-radius:8px;font-size:.87em;overflow-x:auto;margin:6px 0;border:1px solid #e8ecf1}
+.p1 .phh{background:linear-gradient(135deg,#667eea,#764ba2)}.p1 ul li::before{background:#667eea}.p1 h2{border-bottom-color:#667eea;color:#667eea}
+.p2 .phh{background:linear-gradient(135deg,#f093fb,#f5576c)}.p2 ul li::before{background:#f5576c}.p2 h2{border-bottom-color:#f5576c;color:#f5576c}
+.p3 .phh{background:linear-gradient(135deg,#4facfe,#00f2fe)}.p3 ul li::before{background:#4facfe}.p3 h2{border-bottom-color:#4facfe;color:#4facfe}
+.p4 .phh{background:linear-gradient(135deg,#43e97b,#38f9d7)}.p4 ul li::before{background:#38f9d7}.p4 h2{border-bottom-color:#38f9d7;color:#38f9d7}
+.st{margin-top:40px}
+.st table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.06)}
+.st th,.st td{padding:11px 14px;text-align:left;border-bottom:1px solid #f0f2f5;font-size:.88em}
+.st{padding:20px 0}.st-title{position:relative;text-align:center;font-size:1.8em;font-weight:800;margin:0 auto 4px;border:none;letter-spacing:3px;padding:18px 0 8px;color:#1a2332}.st-title::before,.st-title::after{content:'';position:absolute;top:50%;width:60px;height:2px;background:linear-gradient(90deg,transparent,#667eea)}.st-title::before{left:calc(50% - 200px)}.st-title::after{right:calc(50% - 200px);background:linear-gradient(90deg,#667eea,transparent)}.st-title .hl{background:linear-gradient(135deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.st-desc{text-align:center;color:#94a3b8;font-size:.84em;margin-bottom:28px}
+.tbl{width:100%;border-collapse:collapse;margin-bottom:28px;border-radius:12px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,0.07)}
+.tbl caption{font-size:1.05em;font-weight:700;color:#1a2332;padding:10px 0 12px;text-align:center;border:none;letter-spacing:1px}
+.tbl caption::before{content:"▸ ";color:#667eea}
+.tbl thead th{background:linear-gradient(90deg,#667eea,#764ba2);color:#fff;font-weight:600;padding:11px 14px;font-size:.85em;text-align:left}
+.tbl thead th:first-child{width:155px}.tbl thead th:nth-child(2){width:auto}.tbl thead th:last-child{width:55px}
+.tbl tbody td{padding:9px 14px;font-size:.82em;color:#444;border-bottom:1px solid #f0f2f5;background:#fff}
+.tbl tbody tr:hover td{background:linear-gradient(90deg,#f0f2ff,#fff)}
+.tbl tfoot td{background:linear-gradient(90deg,#f0f2ff,#e8ecff);padding:10px 14px;font-size:.85em;border-top:2px solid #d0d6f0}
+.tbl .tdy{text-align:center;width:80px;font-weight:700}.tbl thead .tdy{color:#fff;font-weight:700}.tbl tbody .tdy{color:#667eea}
+.tbl tfoot .tdy{color:#764ba2;font-size:.95em}
+.p2tbl .tbl thead th{background:linear-gradient(90deg,#f093fb,#f5576c)}.p2tbl .tbl tfoot td{background:linear-gradient(90deg,#fff0f3,#ffe0e8)}.p2tbl .tbl tbody .tdy{color:#d6336c}.p2tbl .tbl thead .tdy{color:#fff}.p2tbl .tbl caption::before{color:#f5576c}
+.p3tbl .tbl thead th{background:linear-gradient(90deg,#4facfe,#0d6efd)}.p3tbl .tbl tfoot td{background:linear-gradient(90deg,#eef4ff,#dceaff)}.p3tbl .tbl tbody .tdy{color:#0d6efd}.p3tbl .tbl thead .tdy{color:#fff}.p3tbl .tbl caption::before{color:#4facfe}
+.p4tbl .tbl thead th{background:linear-gradient(90deg,#43e97b,#198754)}.p4tbl .tbl tfoot td{background:linear-gradient(90deg,#eefff0,#d8ffe0)}.p4tbl .tbl tbody .tdy{color:#198754}.p4tbl .tbl thead .tdy{color:#fff}.p4tbl .tbl caption::before{color:#43e97b}
+.tbl.total{margin-top:35px;border:2px solid #1a1a2e;box-shadow:0 6px 25px rgba(0,0,0,0.1)}
+.tbl.total thead th{background:linear-gradient(135deg,#1a1a2e,#0f3460);font-size:.9em;padding:13px 14px}
+.tbl.total tbody tr td{font-weight:500;font-size:.85em;padding:11px 14px;color:#1a2332}
+.tbl.total tbody tr:hover td{background:linear-gradient(90deg,#f0f0f5,#e8ecf5)}
+.tbl.total tfoot.grand td{background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#fff;font-weight:700;font-size:.92em;border:none;padding:13px 14px}
+.tbl.total tfoot.grand .tdy{color:#ffd700;font-size:1em}
+@media print{body{padding:0;background:#fff}.ph{page-break-inside:avoid;box-shadow:none;border:1px solid #ddd}.mh{page-break-inside:avoid;border-radius:0}}
+@media print{body{padding:0;background:#fff}.ph{page-break-inside:avoid;box-shadow:none;border:1px solid #ddd}.mh{page-break-inside:avoid;border-radius:0}}
+</style></head><body>
+<div class="container">
+<div class="mh"><h1>尚马 AI Agent 课程体系</h1><div class="s">Java 全栈 + SpringAI Alibaba + LangChain LangGraph · 双端就业</div><div class="b">★ 131 天 · 约 6 个月 · 理论 + 实战 + 面试</div></div>
+
+<div class="ph p1"><div class="phh"><div class="n">第一阶段</div><div class="t">Java 筑基篇</div></div>
+<div class="phg">掌握 Java 编程基础与数据库核心，独立完成 CRUD 操作，理解数据库设计规范</div>
+<div class="phb">
+<h2>1. Java 语言基础</h2>
+<h3>1.1 Java 入门</h3>
+<ul><li>软件分类</li><li>Java 语言发展史</li><li>Java 平台概述</li><li>JRE、JDK、JVM 概念与关系</li><li>Java 跨平台特性原理</li><li>JDK 下载与安装配置</li><li>环境变量（JAVA_HOME / Path）配置</li><li>HelloWorld 程序编写、编译、运行</li><li>常用 DOS 命令</li><li>Java 编码规范</li><li>IDE（IntelliJ IDEA）安装与基本使用</li><li>IDEA 快捷操作</li><li>关键字概念与特点</li><li>注释</li><li>字面量类型</li><li>转义字符</li><li>常见码表</li></ul>
+<h3>1.2 变量与运算符</h3>
+<ul><li>变量概述与定义格式</li><li>标识符命名规则与规范</li><li>数据类型分类</li><li>基本数据类型</li><li>类型转换</li><li>运算符</li><li>运算符优先级</li><li>Scanner 键盘录入</li></ul>
+<h3>1.3 流程控制语句</h3>
+<ul><li>顺序结构</li><li>选择结构</li><li>循环结构</li><li>循环嵌套</li><li>跳转控制</li><li>死循环与循环标签</li></ul>
+<h3>1.4 数组</h3>
+<ul><li>数组定义格式与初始化</li><li>数组元素访问</li><li>数组遍历</li><li>数组内存图</li><li>数组常见异常</li><li>二维数组定义与遍历</li><li>数组常见操作</li><li>冒泡排序与选择排序</li></ul>
+<h3>1.5 方法</h3>
+<ul><li>方法概述与定义格式</li><li>方法调用</li><li>方法参数传递</li><li>方法重载</li><li>方法递归</li><li>文档注释与 JavaDoc</li></ul>
+<h2>2. 面向对象编程</h2>
+<h3>2.1 面向对象基础</h3>
+<ul><li>面向对象思想概述</li><li>类的定义</li><li>对象的创建与使用</li><li>对象内存图</li><li>成员变量与局部变量的区别</li><li>private 关键字与封装</li><li>this 关键字</li><li>构造方法</li><li>标准 JavaBean 编写</li></ul>
+<h3>2.2 面向对象进阶</h3>
+<ul><li>封装</li><li>继承</li><li>继承中成员变量与成员方法的访问特点</li><li>方法重写</li><li>super 关键字</li><li>继承中构造方法的访问特点</li><li>final 关键字</li><li>static 关键字</li><li>多态</li><li>instanceof 类型判断</li><li>抽象类</li><li>接口</li><li>接口的多实现与接口继承</li><li>默认方法与静态方法</li><li>内部类</li><li>单例模式</li></ul>
+<h3>2.3 面向对象项目实战</h3>
+<ul><li>幸运抽奖系统</li><li>人机猜拳游戏</li><li>迷你共享单车系统</li></ul>
+<h2>3. Java 核心 API</h2>
+<h3>3.1 Object 类与 String 类</h3>
+<ul><li>Object 类概述（所有类的父类）</li><li>toString() 方法</li><li>equals() 方法</li><li>hashCode() 方法</li><li>浅克隆 / 深克隆</li><li>String 类</li><li>String 构造方法</li><li>String 常用方法</li><li>String 常量池机制</li><li>StringBuilder 与 StringBuffer</li><li>字符串拼接效率对比</li></ul>
+<h3>3.2 包装类、数学类、日期类</h3>
+<ul><li>装箱与拆箱</li><li>基本类型与 String 的相互转换</li><li>Integer 缓存机制</li><li>Math 类常用方法</li><li>BigInteger 与 BigDecimal</li><li>Date 类</li><li>SimpleDateFormat 日期格式化</li><li>Calendar 类</li><li>LocalDate / LocalTime / LocalDateTime</li><li>DateTimeFormatte</li><li>Period 与 Duration 日期间隔计算</li></ul>
+<h3>3.3 异常与枚举</h3>
+<ul><li>异常概述与体系</li><li>运行时异常与编译时异常</li><li>try-catch-finally 异常处理</li><li>throws 声明异常</li><li>throw 抛出异常</li><li>自定义异常类</li><li>异常链</li><li>枚举定义与使用</li><li>枚举的常用方法</li><li>枚举构造方法与成员</li></ul>
+<h2>4. 集合框架</h2>
+<h3>4.1 集合基础</h3>
+<ul><li>集合Collection / Map</li><li>Collection 接口常用方法</li><li>Iterator 迭代器</li><li>增强 for 循环</li><li>List 接口</li><li>ArrayList 底层原理</li><li>LinkedList 底层原理</li><li>数据结构基础</li></ul>
+<h3>4.2 集合进阶</h3>
+<ul><li>Set 接口</li><li>HashSet 底层原理</li><li>LinkedHashSet</li><li>TreeSet/红黑树</li><li>自然排序</li><li>比较器排序</li><li>Collections 工具类</li><li>泛型概述与使用</li><li>泛型通配符</li><li>类型擦除</li></ul>
+<h3>4.3 Map 映射</h3>
+<ul><li>Map 键值对</li><li>HashMap 底层原理</li><li>HashMap 的 put / get 过程</li><li>HashMap 扩容机制</li><li>LinkedHashMap</li><li>TreeMap</li><li>Hashtable</li><li>Properties 集合</li><li>Map 的遍历方式</li></ul>
+<h2>5. IO 流与文件操作</h2>
+<h3>5.1 IO 流基础</h3>
+<ul><li>File 类</li><li>IO 流分类</li><li>字节流、字节缓冲流</li><li>字符流、字符缓冲流</li><li>编码与解码</li><li>转换流</li></ul>
+<h3>5.2 IO 流进阶</h3>
+<ul><li>对象序列化与反序列化</li><li>transient 关键字</li><li>serialVersionUID</li><li>打印流</li><li>标准输入输出流</li><li>Properties 与配置文件读写</li><li>文件夹的递归删除</li><li>文件过滤器</li></ul>
+<h3>5.3 Lombok、JUnit</h3>
+<ul><li>Lombok 常用注解</li><li>JUnit 单元测试</li></ul>
+<h3>5.4 Stream</h3>
+<ul><li>Stream 的获取方式</li><li>Stream 中间操作</li><li>Stream 终端操作</li><li>Stream 收集器</li></ul>
+<h2>6. 多线程</h2>
+<h3>6.1 线程基础</h3>
+<ul><li>进程与线程概念</li><li>线程创建</li><li>线程常用方法</li><li>线程生命周期</li><li>线程安全问题产生原因</li><li>synchronized 同步代码块/同步方法</li><li>Lock 锁</li><li>死锁</li></ul>
+<h3>6.2 线程进阶</h3>
+<ul><li>线程通信</li><li>生产者消费者模式</li><li>线程池概述与好处</li><li>Executors 创建线程池</li><li>ThreadPoolExecutor 自定义线程池</li><li>线程池工作流程</li><li>线程池拒绝策略</li><li>Callable + 线程池提交</li><li>volatile 关键字</li><li>Atomic 原子类</li><li>CountDownLatch / CyclicBarrier / Semaphore</li><li>ConcurrentHashMap</li><li>JDK17 新特性</li></ul>
+<h2>7. 反射与注解</h2>
+<h3>7.1 反射</h3>
+<ul><li>Class 类与获取 Class 对象的三种方式</li><li>反射获取构造方法 / 成员变量 / 成员方法</li><li>反射创建对象</li><li>反射操作私有成员</li><li>反射在框架中的应用</li><li>反射实现任意对象的克隆</li></ul>
+<h3>7.2 注解</h3>
+<ul><li>注解概述与作用</li><li>常见内置注解</li><li>元注解</li><li>自定义注解</li><li>注解处理器</li></ul>
+<h2>8. MySQL 数据库</h2>
+<h3>8.1 MySQL 基础</h3>
+<ul><li>数据库概述与安装</li><li>SQL 分类（DDL / DML / DQL / DCL）</li><li>DDL：数据库操作 / 表操作</li><li>DML：数据操作</li><li>DQL：单表查询 / 聚合函数 / 分组查询 / 多表查询 / 子查询</li></ul>
+<h3>8.2 MySQL 进阶</h3>
+<ul><li>约束（主键 / 外键 / 唯一 / 非空 / 默认 / 检查）</li><li>表关系（一对一 / 一对多 / 多对多）</li><li>数据库三大范式</li><li>事务（ACID 特性）</li><li>事务隔离级别</li><li>事务并发问题</li><li>索引概述与分类</li><li>索引底层原理</li><li>索引优化</li><li>SQL 优化</li><li>视图</li><li>存储过程与函数</li><li>触发器</li><li>数据库备份与恢复</li></ul>
+<h3>8.3 MySQL 练习</h3>
+<ul><li>多表联查综合练习</li><li>复杂 SQL 语句编写</li><li>选做题（进阶 SQL 难题）</li></ul>
+<h2>9. JDBC 数据库连接</h2>
+<h3>9.1 JDBC 基础</h3>
+<ul><li>Java 连接数据库的标准 API</li><li>JDBC 核心接口</li><li>JDBC 连接数据库步骤</li><li>DriverManager 驱动管理</li><li>Statement 执行 SQL</li><li>ResultSet 结果集处理</li><li>JDBCUtils 工具类封装</li></ul>
+<h3>9.2 JDBC 进阶</h3>
+<ul><li>PreparedStatement</li><li>批处理</li><li>事务管理</li><li>数据库连接池</li><li>SQL 注入攻击与防御</li><li>DAO 设计模式</li><li>三层架构（表现层 / 业务层 / 持久层）</li></ul>
+<h2>10 网络</h2>
+<ul><li>ip地址</li><li>端口号</li><li>UDP协议</li><li>网络聊天</li><li>TCP协议</li><li>网络文件传递</li></ul>
+</div></div>
+<div class="ph p2"><div class="phh"><div class="n">第二阶段</div><div class="t">Web 全栈开发篇</div></div>
+<div class="phg">掌握SpringBoot框架，掌握Vue前端框架，掌握Raw Code LLM</div>
+<div class="phb">
+<h2>1、核心框架</h2>
+<h3>1.1 Maven</h3>
+<ul><li>Maven 安装与配置</li><li>Maven 仓库</li><li>Maven 坐标</li><li>Maven 依赖管理</li><li>Maven 生命周期</li><li>Maven 插件</li><li>Maven 聚合与继承</li><li>Maven 常见问题与解决方案</li></ul>
+<h3>1.2 SpringBoot基础</h3>
+<ul><li>SpringBoot 概述</li><li>项目创建方式</li><li>SpringBoot 父工程</li><li>启动器</li><li>启动类</li><li>嵌入式服务器</li><li>配置文件</li><li>YAML 语法</li><li>多环境配置</li><li>属性注入</li><li>SpringBoot 自动配置原理</li><li>启动流程源码分析</li></ul>
+<h3>1.3 SpringMVC</h3>
+<ul><li>SpringMVC 执行流程</li><li>基于注解的 SpringMVC 配置</li><li>请求参数接收</li><li>日期类型转换</li><li>文件参数</li><li>返回值处理</li><li>RESTful 风格支持</li><li>静态资源处理</li><li>中文乱码解决</li><li>请求转发与重定向</li><li>拦截器（Interceptor）与过滤器的区别</li><li>拦截器配置与使用场景</li><li>全局异常处理</li><li>数据校验</li><li>JSON 序列化配置</li><li>跨域处理</li></ul>
+<h3>1.4 Spring 高级特性</h3>
+<ul><li>AOP 扩展与涉及注解</li><li>AOP 实战</li><li>声明式事务概念与核心原理</li><li>事务注解详解</li><li>事务传播行为详解</li><li>Bean 生命周期</li><li>核心容器原理</li></ul>
+<h3>1.5 SpringBoot进阶</h3>
+<ul><li>SpringBoot 整合 Druid 连接池与监控</li><li>SpringBoot 整合 Lombok</li><li>SpringBoot 整合 日志</li><li>SpringBoot Actuator 健康监控</li><li>SpringBoot Admin 可视化监控</li><li>自定义 starter</li><li>热部署</li><li>项目打包部署</li></ul>
+<h2>2. 持久层框架</h2>
+<h3>2.1 MyBatis</h3>
+<ul><li>MyBatis 环境搭建</li><li>MyBatis 核心配置文件</li><li>映射文件</li><li>CRUD 操作</li><li>参数传递</li><li>结果映射</li><li>动态 SQL</li><li>多表查询</li><li>延迟加载</li><li>MyBatis 注解开发</li><li>分页插件</li><li>MyBatis 缓存机制</li><li>MyBatis 缓存策略</li><li>自定义 TypeHandler</li><li>MyBatis Generator</li><li>MyBatis 日志配置</li><li>批量操作性能优化</li></ul>
+<h3>2.2 MyBatis-Plus</h3>
+<ul><li>MyBatis-Plus 概述</li><li>环境搭建与配置</li><li>实体类映射</li><li>主键策略</li><li>BaseMapper 通用 CRUD</li><li>条件构造器</li><li>条件方法</li><li>分页插件</li><li>分页查询</li><li>逻辑删除</li><li>自动填充</li><li>乐观锁</li><li>代码生成器</li><li>多数据源配置</li><li>MyBatis-Plus 与 MyBatis 共存</li></ul>
+<h3>2.3 Redis 基础</h3>
+<ul><li>NoSQL 概念与 Redis 概述</li><li>Redis 安装与启动</li><li>Redis 五大数据类型（String /Hash /List /Set /SortedSet）</li><li>Redis 通用命令</li><li>Redis 配置文件（redis.conf）</li><li>Redis 持久化：RDB（快照）与 AOF（追加文件）</li><li>RDB 与 AOF 的优缺点对比与混合持久化</li><li>SpringBoot 整合 Redis</li></ul>
+<h3>2.4 阶段练习</h3>
+<ul><li>知识点整合</li></ul>
+<h2>3、通信</h2>
+<h3>3.1 WebSocket实时通信</h3>
+<ul><li>WebSocket vs HTTP 轮询 vs SSE 对比</li><li>SpringBoot 整合 WebSocket</li><li>多人聊天室实现</li><li>前端 WebSocket 集成</li><li>心跳机制与断线重连</li></ul>
+<h3>3.2 定时任务</h3>
+<ul><li>异步任务</li><li>异步任务线程池配置</li><li>定时任务</li><li>Cron 表达式详解</li><li>定时任务应用场景</li><li>分布式定时任务</li><li>SpringBoot 整合 XXL-JOB</li></ul>
+<h3>3.3 云存储&Excel操作</h3>
+<ul><li>SpringBoot 文件上传</li><li>前端 FormData 上传</li><li>OSS 文件下载</li><li>OSS 对象存储集成</li><li>EasyExcel 导入导出</li></ul>
+<h3>3.4 远程接口调用</h3>
+<ul><li>RestTemplate 概述与使用</li><li>GET / POST 请求发送</li><li>请求头设置与参数传递</li><li>响应处理</li><li>远程调用异常处理</li><li>连接池配置</li><li>开放平台 API 调用实战</li><li>Hutool 工具类简化 HTTP 调用</li></ul>
+<h3>3.5 JSON Web Token</h3>
+<ul><li>Token 认证 vs Session 认证对比</li><li>JWT 概述与构成</li><li>JWT 生成与解析</li><li>JWT 有效期与刷新 Token 机制</li><li>JWT 在前后端分离项目中的使用</li><li>拦截器校验 JWT</li><li>JWT 安全性注意事项</li></ul>
+<h2>4、RAW Code LLM</h2>
+<h3>4.1 大模型协议</h3>
+<ul><li>OpenAI 兼容 Chat Completions API 格式</li><li>请求体</li><li>响应 JSON 解析</li><li>API Key 认证方式</li><li>国产模型支持（通义千问 / DeepSeek / 豆包，均兼容 OpenAI 格式）</li></ul>
+<h3>4.2 RestTemplate 调用实战</h3>
+<ul><li>构造请求体 → 设置请求头 → 发送 POST → 解析响应</li><li>异常处理</li><li><strong>实战</strong>：远程同步每日新闻</li></ul>
+<h3>4.3 流式响应手动解析</h3>
+<ul><li>stream: true 的 SSE 协议格式</li><li>BufferedReader 逐行读取流式响应</li><li>手动解析 delta.content</li><li><strong>实战</strong>：控制台打字机效果输出 AI 回答</li></ul>
+<h3>4.4 工具类封装</h3>
+<ul><li>封装 LLMHttpClient（同步 + 流式）</li><li>简化版 Spring AI Alibaba ChatClient</li></ul>
+<h2>5. 前端基础</h2>
+<h3>5.1 Web 基础</h3>
+<ul><li>HTML5 核心标签</li><li>CSS3 核心</li></ul>
+<h3>5.2 JavaScript基础</h3>
+<ul><li>JavaScript 概述</li><li>JS 引入方式</li><li>变量 / 数据类型 / 运算符</li><li>流程控制</li><li>函数定义 / 参数 / 返回值 / arguments</li><li>作用域</li><li>对象 / 内置对象</li><li>数组常用方法 / 字符串常用方法</li><li>DOM 获取元素 / 操作元素</li><li>DOM 节点操作</li><li>DOM 事件</li><li>常用事件 / 事件对象 / 事件流</li></ul>
+<h3>5.3 JavaScript进阶</h3>
+<ul><li>localStorage 与 sessionStorage</li><li>Cookie 基础</li><li>JSON 数据格式</li><li>Ajax 基础</li><li>Fetch API</li><li>Promise异步编程</li><li>async / await</li><li>ES6+ 新特性</li></ul>
+<h2>6. 前端框架</h2>
+<h3>6.1 Vue.js 基础</h3>
+<ul><li>Vue 概述与 MVVM 模式</li><li>Vue 实例与生命周期</li><li>模板语法</li><li>常用指令</li><li>计算属性</li><li>侦听器</li><li>样式绑定</li><li>事件处理与修饰符</li><li>表单输入绑定</li><li>组件基础</li><li>插槽</li><li>动态组件与异步组件</li><li>组合式 API</li><li>Vue Router</li><li>Pinia 状态管理</li></ul>
+<h3>6.2 Vite 构建工具</h3>
+<ul><li>快速冷启动 / HMR</li><li>Vite 项目创建</li><li>Vite 配置</li><li>资源处理与路径别名</li><li>环境变量与模式</li><li>代理配置</li><li>构建与部署</li></ul>
+<h3>6.3 Element Plus UI 组件库</h3>
+<ul><li>Element Plus 概述与安装</li><li>布局组件 / 基础组件 / 表单组件 / 数据展示组件 / 导航组件 / 反馈组件</li><li>实战：使用 Element Plus 搭建管理后台页面</li></ul>
+<h3>6.4 AI智能陪聊页面</h3>
+<ul><li>AI 对话接口调用</li><li>文字陪聊/文生图/图生图/文生视频/图生视频</li></ul>
+<h2>7. 运维基础</h2>
+<h3>7.1 Git</h3>
+<ul><li>Git 工作流程</li><li>核心命令</li><li>分支管理与冲突解决</li><li>Gitee 远程仓库</li><li>IDEA 可视化 Git 操作</li></ul>
+<h3>7.2 Linux</h3>
+<ul><li>Rocky Linux 虚拟机安装</li><li>常用命令</li><li>vi / vim 编辑器基本操作</li><li>软件安装</li><li>SSH 远程连接与密钥配置</li><li>Java项目发布</li></ul>
+<h3>7.3 Docker基础</h3>
+<ul><li>Docker 概述</li><li>Docker 核心概念</li><li>Docker 安装</li><li>Docker 镜像操作</li><li>Docker 容器操作</li><li>Docker 数据卷</li><li>DockerFile</li><li>使用 DockerFile 构建自定义镜像</li></ul>
+<h3>7.4 Nginx</h3>
+<ul><li>高性能 HTTP 和反向代理服务器</li><li>Nginx 安装与启动</li><li>Nginx 配置文件</li><li>虚拟主机配置</li><li>反向代理配置</li><li>负载均衡配置</li><li>动静分离配置</li><li>静态文件服务器搭建</li><li>发布前端项目</li></ul>
+<h2>8. 陪玩平台</h2>
+<h3>8.1 项目概述</h3>
+<p>构建一个在线陪玩服务平台，含两大角色：</p>
+<ul><li><strong>真人陪玩师</strong>：经过认证的专业陪玩，提供游戏陪玩 / 语音聊天 / 才艺表演等服务</li><li><strong>AI 智能人</strong>：基于大模型的虚拟陪玩，永不掉线，能聊天、生成图片</li></ul>
+<h3>8.2 技术栈</h3>
+<ul><li><strong>后端</strong>：SpringBoot + MyBatis-Plus + Redis + JWT</li><li><strong>前端</strong>：Vue3 + Vite + ElementPlus + Pinia + Axios</li><li><strong>AI 聊天</strong>：Spring AI Alibaba ChatClient</li><li><strong>实时通信</strong>：WebSocket</li><li><strong>部署</strong>：Docker + Nginx</li></ul>
+<h3>8.3 核心功能模块</h3>
+<ul><li>用户模块</li><li>陪玩模块</li><li>实时聊天模块</li><li>AI 图片生成</li><li>AI 短视频生成</li></ul>
+</div></div>
+<div class="ph p3"><div class="phh"><div class="n">第三阶段</div><div class="t">微服务&SpringAIAlibaba</div></div>
+<div class="phg">掌握微服务架构、掌握SpringAI、掌握企业中间件</div>
+<div class="phb">
+<h2>1、SpringCloudAlibaba</h2>
+<h3>1.1 Docker 进阶</h3>
+<ul><li>Docker Network</li><li>容器间通信（--link / 自定义网络）</li><li>Docker Compose 多容器编排</li><li>docker-compose.yml 文件详解</li><li>Docker Compose 常用命令</li><li>Docker Compose 一键部署微服务</li><li>Docker 仓库</li></ul>
+<h3>1.2 微服务基本概念</h3>
+<ul><li>单体架构 vs 分布式架构 vs 微服务架构</li><li>集群概念</li><li>分布式概念</li><li>CAP 理论</li><li>BASE 理论</li><li>微服务拆分原则（单一职责 / 高内聚低耦合 / 独立部署）</li><li>微服务优缺点</li></ul>
+<h3>1.3 Nacos</h3>
+<ul><li>Nacos 概述与安装</li><li>服务注册与发现</li><li>服务提供者与消费者</li><li>Nacos 配置管理</li></ul>
+<h3>1.4  LoadBalancer</h3>
+<ul><li>负载均衡概述</li><li>负载均衡策略</li><li>Spring Cloud LoadBalancer</li><li>自定义负载均衡策略</li></ul>
+<h3>1.5 OpenFeign</h3>
+<ul><li>声明式 HTTP 客户端</li><li>OpenFeign 基本使用</li><li>@FeignClient</li><li>Feign 日志配置 /  超时配置</li><li>Feign 与 RestTemplate 对比</li><li>Feign 请求拦截器</li></ul>
+<h3>1.6 Gateway 网关</h3>
+<ul><li>Spring Cloud Gateway 核心概念</li><li>Gateway 路由配置</li><li>Gateway 断言工厂</li><li>Gateway 过滤器</li><li>Gateway 跨域配置</li><li>Gateway 限流</li></ul>
+<h3>1.7 Sentinel</h3>
+<ul><li>流量防卫兵</li><li>Sentinel 控制台部署</li><li>流控规则 / 降级规则 / 热点规则 / 系统规则 / 授权规则</li><li>@SentinelResource 注解</li><li>Sentinel 持久化</li></ul>
+<h3>1.8 Seata</h3>
+<ul><li>分布式事务</li><li>Seata 概述与架构</li><li>AT 模式原理</li><li>Seata 整合 Spring Boot</li><li>@GlobalTransactional 注解</li><li>分布式事务实战场景</li></ul>
+<h3>1.9 SpringSecurity</h3>
+<ul><li>安全认证服务</li><li>Security整合Gateway权限拦截</li><li>Feign 拦截器传递 Token</li><li>网关层统一鉴权</li></ul>
+<h2>2、中间件</h2>
+<h3>2.1 Redis 进阶</h3>
+<ul><li>Redis 6.x 新特性</li><li>Redis 主从复制深入</li><li>哨兵模式深入</li><li>Cluster 集群深入</li><li>Redis 与数据库一致性方案深入</li><li>RDB/AOF混合持久化</li><li>Redis 性能优化</li></ul>
+<h3>2.2 RocketMQ 基础</h3>
+<ul><li>消息队列概述</li><li>RocketMQ 核心概念</li><li>RocketMQ 部署</li><li>RocketMQ 消息发送</li><li>RocketMQ 消息消费</li><li>消息顺序</li><li>消息过滤</li><li>延迟消息</li><li>整合SpringCloud</li></ul>
+<h3>2.3 ElasticSearch</h3>
+<ul><li>分布式全文搜索引擎</li><li>ES 核心概念</li><li>ES 安装与配置</li><li>Kibana 可视化工具</li><li>IK 分词器安装与配置</li><li>索引操作 / 文档操作</li><li>DSL 查询 / 复合查询</li><li>聚合查询 / 分页查询</li><li>拼音分词器</li><li>自动补全</li><li>自定义文档得分</li><li>高亮显示</li><li>地理位置查询</li><li>SpringBoot 整合 ElasticSearch</li><li>ElasticsearchRestTemplate</li><li>ES 与 MySQL 数据同步方案</li></ul>
+<h3>2.4 ShardingJDBC</h3>
+<ul><li>分库分表概念</li><li>分库分表产生原因</li><li>分片键选择原则</li><li>MySQL 主从同步原理</li><li>主从同步延迟问题与解决方案</li><li>ShardingJDBC 概述</li><li>环境搭建与依赖配置</li><li>水平分表配置</li><li>水平分库配置</li><li>分片算法</li><li>广播表配置</li><li>绑定表配置</li><li>读写分离配置</li><li>分布式主键</li><li>分布式事务整合</li></ul>
+<h2>3、Spring AI Alibaba AI Agent</h2>
+<h3>3.1 快速入门</h3>
+<ul><li>API-Key 获取</li><li>系统环境变量配置</li><li>依赖配置</li><li>ChatClient</li><li>同步调用</li><li>流式输出</li></ul>
+<h3>3.2  @Tool 注解</h3>
+<ul><li><code>@Tool</code> 注解概念</li><li>工具声明即文档</li><li>返回值规范</li><li>@Tool 与 Function Calling 的关系</li><li>从简单工具到标准协议的演进</li><li>多个 Tool 组合成能力包</li></ul>
+<h3>3.3 Advisor 链式处理</h3>
+<ul><li>CallAdvisor：同步调用流程</li><li>StreamAdvisor：流式调用流程</li><li>Advisor 链洋葱模型+ @Order 优先级规则</li><li>内置 Advisor 类型</li><li>实战：日志记录+ 内容安全</li><li>注册方式</li></ul>
+<h3>3.4 RAG-Milvus 向量数据库</h3>
+<ul><li>RAG 核心思想</li><li>Embedding</li><li>相似度计算</li><li>主流向量库对比</li><li>Milvus 核心概念</li><li>索引类型</li><li>相似度度量</li><li>Docker Compose 一键部署</li><li>混合架构：Milvus（向量）+ MySQL</li><li>Spring AI 集成</li></ul>
+<h3>3.5 RAG-Elasticsearch 向量库</h3>
+<ul><li>dense_vector 字段映射 + kNN 检索</li><li>混合检索（BM25 全文关键词 + 向量语义双重召回）</li><li>索引创建 / 文档向量插入 / kNN 搜索 / 混合检索</li><li>ES 作为 RAG 知识库的向量存储方案</li></ul>
+<h3>3.6 RAG-Graph RAG（知识图谱）</h3>
+<ul><li>图结构知识组织</li><li>Spring AI + Neo4j + Milvus</li><li>Neo4j 安装</li><li>实体识别 / 关系抽取 / 图谱检索 / 向量检索融合</li><li>实体增删改 / 关系管理 / 可视化数据查询</li><li>可视化关系图谱</li></ul>
+<h3>3.7 RAG-Agentic RAG</h3>
+<ul><li>LLM 自主判断是否需要检索</li><li>Tools搭配LLM实现AgenticRAG</li></ul>
+<h3>3.8 RAG-优化</h3>
+<ul><li>Query Rewriting</li><li>Re-ranking</li><li>管道流程对比</li><li>成本分析</li></ul>
+<h3>3.9 ETL Pipeline 文档管道</h3>
+<ul><li>数据仓库 ETL介绍</li><li>Document 数据模型</li><li>DocumentReader / DocumentTransformer / DocumentWriter</li><li>Reader 实现</li><li>Transformer 实现</li><li>VectorStore/ LoggingDocumentWriter</li><li>ETL → RAG 完整数据流</li><li>三种流水线模式：离线批处理 / 在线实时 / 增量同步</li><li>Word/PDF转知识库</li><li>ETL 定期刷新</li><li>完整能力矩阵：12 个 ETL 场景</li></ul>
+<h3>3.10 Wiki 知识编译</h3>
+<ul><li>obsidianmd</li><li>本地Wiki知识库搭建</li><li>Karpathy 核心理念</li><li>Wiki三层架构</li><li>关系发现</li><li>接口录入知识库数据</li><li>YAML Frontmatter 解析 / Wikilink 解析</li><li>死链清理 / 图数据生成</li><li>知识可视化页面</li></ul>
+<h3>3.11 MCP 协议</h3>
+<ul><li>MCP Server介绍</li><li>LLM Host → MCP Client → MCP Server</li><li>MCP Server</li><li>简化数据源</li><li>实战MCP 自动路由</li></ul>
+<h3>3.12 ChatMemory</h3>
+<ul><li>短期记忆</li><li>会话隔离</li><li>Redis 持久化</li><li>MySQL 关键词记忆</li><li>Token 爆炸问题</li><li>记忆管理策略</li><li>滑动窗口 + 增量摘要</li><li>上下文组装顺序</li></ul>
+<h3>3.13 多模态</h3>
+<ul><li>多模态概念</li><li>Spring AI Alibaba 多模态模型支持</li><li>图片理解</li><li>火山引擎生图</li><li>通义万相生图</li><li>多模态 RAG：图文混合文档的向量化与检索</li></ul>
+<h3>3.14 Agent-AI 自主决策</h3>
+<ul><li>Agent 循环ReAct 范式</li><li>智能知识路由</li><li>LLM 四种角色</li><li>Spring AI Alibaba 的 Agent 抽象</li></ul>
+<h3>3.15 Agent 编排- Function Calling</h3>
+<ul><li>工具注册</li><li>多工具协同</li><li>Skill 机制</li><li>实战案例</li></ul>
+<h3>3.16 Multi-Agent 多智能体协作</h3>
+<ul><li>Multi-Agent 概念</li><li>Orchestrator 调度模式</li><li>Router Agent → Worker Agent</li><li>Agent 间通信协议 / 任务分解与委托 / 多 Agent 结果投票/仲裁</li></ul>
+<h2>4、短剧智能推荐与剧情分析平台</h2>
+<h3>4.1 项目概述</h3>
+<p>构建一个短剧智能服务平台，核心包含两大模块：</p>
+<ul><li><strong>短剧服务</strong>：短剧信息的 CRUD、分类管理、评分系统、用户收藏与浏览记录</li><li><strong>AI 智能对话</strong>：用户通过对话框与 AI 交互，实现智能推荐和剧情分析</li></ul>
+<h3>4.2 技术架构</h3>
+<ul><li>微服务拆分</li><li>Nacos 注册与配置中心</li><li>Gateway 统一入口 + Sentinel 流量控制</li><li>OpenFeign 服务间调用</li><li>RocketMQ 异步处理</li><li>ElasticSearch 短剧全文搜索</li><li>Docker Compose 一键部署全部微服务</li></ul>
+<h3>4.3 短剧服务模块</h3>
+<ul><li>短剧 CRUD</li><li>分类管理</li><li>用户评分与评论</li><li>用户收藏 / 浏览历史记录</li><li>Redis 缓存热门短剧列表 / 排行榜</li></ul>
+<h3>4.4 智能对话模块</h3>
+<ul><li>智能推荐短剧</li><li>剧情分析助手</li><li>MCP 协议扩展</li></ul>
+</div></div>
+<div class="ph p4"><div class="phh"><div class="n">第四阶段</div><div class="t">Python & 智能体</div></div>
+<div class="phg">掌握Python基础，掌握LangChain，掌握LangGraph</div>
+<div class="phb">
+<h2>1. Python 核心</h2>
+<h3>1.1 Python 入门与环境</h3>
+<ul><li>Python 发展史与应用场景</li><li>Python 开发环境搭建</li><li>PyCharm 安装、设置字体、快捷键、常用设置、调试</li></ul>
+<h3>1.2 Python 基础知识</h3>
+<ul><li>注释、变量以及数据类型</li><li>标识符和关键字</li><li>输入函数、输出函数</li><li>运算符</li><li>程序类型转换</li></ul>
+<h3>1.3 分支和循环</h3>
+<ul><li>if 判断语句、运算符</li><li>if-else 语句</li><li>while 循环</li><li>for 循环</li><li>break、continue</li></ul>
+<h3>1.4 字符串和列表</h3>
+<ul><li>字符串输入与输出</li><li>下标和切片</li><li>字符串常见函数</li><li>列表（list）、列表的循环遍历</li><li>列表的增删改查、嵌套、切片</li></ul>
+<h3>1.5 字典和元组</h3>
+<ul><li>字典的增删改查与遍历</li><li>访问元组、修改元组</li><li>集合（set）</li></ul>
+<h3>1.6 函数</h3>
+<ul><li>函数定义与类型</li><li>函数参数与返回值</li><li>函数嵌套</li><li>局部变量与全局变量</li><li>递归函数、匿名函数（lambda）</li></ul>
+<h3>1.7 文件操作</h3>
+<ul><li>文件的打开与关闭</li><li>文件的读写</li><li>文件读写应用</li></ul>
+<h3>1.8 面向对象</h3>
+<ul><li>定义类、类的构成</li><li><code>__init__()</code> 方法</li><li>创建对象、理解 self</li><li>封装（私有方法 / 私有属性）</li><li><code>__del__()</code> 方法</li><li>继承与多继承</li><li>多态</li><li>类属性与实例属性</li><li>静态方法和类方法</li></ul>
+<h2>2. LangChain 框架与 RAG 技术</h2>
+<h3>2.1 LangChain 框架概述</h3>
+<ul><li>LangChain 框架概述</li><li>LangChain 的安装与调用</li></ul>
+<h3>2.2 Model I/O</h3>
+<ul><li>Message（消息处理）</li><li>Prompt Template（提示词模板）</li><li>Output Parsers（输出解析器）</li><li>Function Calling（函数调用）</li></ul>
+<h3>2.3 Chains与 LCEL</h3>
+<ul><li>Chains 的设计理念</li><li>SequentialChain（顺序链）</li><li>RouterChain（路由链）</li><li>LCEL（LangChain Expression Language）</li><li>LCEL vs 旧式 Chain 对比</li><li>RunnablePassthrough / RunnableLambda / RunnableParallel</li><li>实战：用 LCEL <code>prompt | llm | output_parser</code> 一行链式调用替代多行代码</li></ul>
+<h3>2.4 Memory</h3>
+<ul><li>Memory 模块的设计理念</li><li>自定义 Memory 模块</li><li>内置的 Memory 模块</li></ul>
+<h3>2.5 Agents</h3>
+<ul><li>基于 LangChain 的 Agent 抽象</li><li>自定义基于 ReAct 范式的 Agents</li><li>使用 LangChain 定义的 ReAct 策略</li></ul>
+<h3>2.6 Retrieval</h3>
+<ul><li>Source 与 Data Loaders（数据加载器）</li><li>Text Splitters（文本分割器）</li><li>Text Embedding Models（文本嵌入模型）</li><li>Vector Store（向量存储）</li></ul>
+<h3>2.7 实战案例：电商商品智能问答助手</h3>
+<ul><li>知识库构建</li><li>RAG 检索增强</li><li>Memory 记忆</li><li>工具扩展</li><li>对接到电商项目</li></ul>
+<h2>3. LangGraph 智能体框架</h2>
+<h3>3.1 LangGraph 入门</h3>
+<ul><li>从链式到图状的思维转变</li></ul>
+<h3>3.2 图的核心要素</h3>
+<ul><li>State（状态）</li><li>Node（节点）</li><li>Edge（普通边：固定跳转）</li><li>Conditional Edge（条件边：根据 LLM 输出动态决定下一步路由，是图状智能体区别于链式智能体的核心机制）</li><li>循环与迭代：Agent 可以反复执行 Tool → 观察 → 再执行，直到满足退出条件</li></ul>
+<h3>3.3 Graphs</h3>
+<ul><li>图的构建与编译</li></ul>
+<h3>3.4 Memory</h3>
+<ul><li>图中的持久化状态与记忆机制</li></ul>
+<h3>3.5 Agents</h3>
+<ul><li>使用 LangGraph 构建更鲁棒、更可控的智能体</li></ul>
+<h3>3.6 高级应用</h3>
+<ul><li>流式输出（Streaming）技术</li><li>提升用户体验，减少响应等待时间</li></ul>
+<h3>3.7 实战案例：电商售后工单处理 Agent</h3>
+<ul><li> 意图识别</li><li>数据库查询 Tool</li><li>知识库 RAG Tool</li><li>工单生成 Tool</li><li>Conditional Edge</li><li>图中记忆</li><li>体现核心差异</li><li>接入电商项目</li></ul>
+<h2>4、智能体平台实战</h2>
+<ul><li>企业私有知识库搭建</li></ul>
+<h2>5、面试辅导</h2>
+<h2>6、模拟面试</h2>
+</div></div>
+<div class="st">
+<h2 class="st-title"><span class="hl">课程时间规划</span></h2>
+<p class="st-desc">前期估算，会根据每个班的实际情况动态调整</p>
+
+<table class="tbl"><caption>第一阶段：Java 筑基篇（34天）</caption><thead><tr><th>分类</th><th>知识点</th><th class="tdy">天数</th></tr></thead><tbody>
+<tr><td>1. Java 语言基础</td><td>入门 + 变量运算符 + 流程控制 + 数组 + 方法</td><td class="tdy">7天</td></tr>
+<tr><td>2. 面向对象编程</td><td>基础 + 进阶(封装/继承/多态/接口/枚举/Lombok) + 项目</td><td class="tdy">5天</td></tr>
+<tr><td>3. Java 核心 API</td><td>Object/String + 包装/数学/日期 + 异常/枚举</td><td class="tdy">4天</td></tr>
+<tr><td>4. 集合框架</td><td>集合基础 + 泛型/Map</td><td class="tdy">3天</td></tr>
+<tr><td>5. IO 流与文件操作</td><td>IO流 + Lombok/JUnit/Stream</td><td class="tdy">2天</td></tr>
+<tr><td>6. 多线程</td><td>基础 + 进阶 + JDK17新特性</td><td class="tdy">3天</td></tr>
+<tr><td>7. 反射与注解</td><td>反射 + 注解</td><td class="tdy">2天</td></tr>
+<tr><td>8. MySQL 数据库</td><td>基础 + 进阶(约束/范式/事务/索引)</td><td class="tdy">4天</td></tr>
+<tr><td>9. JDBC 数据库连接</td><td>核心 + 进阶(连接池/DAO/三层架构)</td><td class="tdy">3天</td></tr>
+<tr><td>10.网络</td><td>TCP协议 + UDP协议 + 网络通讯</td><td class="tdy">1天</td></tr>
+</tbody><tfoot><tr><td colspan="2"><strong>第一阶段合计</strong></td><td class="tdy"><strong>34天</strong></td></tr></tfoot></table>
+
+<table class="tbl p2tbl"><caption>第二阶段：Web 全栈开发篇（35天）</caption><thead><tr><th>分类</th><th>知识点</th><th class="tdy">天数</th></tr></thead><tbody>
+<tr><td>1、核心框架</td><td>Maven + SpringBoot基础 + SpringMVC + Spring高级 + SpringBoot进阶</td><td class="tdy">8天</td></tr>
+<tr><td>2、持久层框架</td><td>MyBatis + MyBatis-Plus + Redis基础 + 知识点整合</td><td class="tdy">6天</td></tr>
+<tr><td>3、通信</td><td>WebSocket + 定时任务 + 云存储 + Excel + RestTemplate + JWT</td><td class="tdy">4天</td></tr>
+<tr><td>4、RAW Code LLM</td><td>大模型协议 + RestTemplate调用 + 流式解析 + 工具类封装</td><td class="tdy">1天</td></tr>
+<tr><td>5、前端基础</td><td>HTML/CSS + JS基础 + JS进阶</td><td class="tdy">2天</td></tr>
+<tr><td>6、前端框架</td><td>Vue.js + Vite + ElementPlus + AI陪聊页面</td><td class="tdy">4天</td></tr>
+<tr><td>7、运维基础</td><td>Git + Linux + Docker + Nginx</td><td class="tdy">4天</td></tr>
+<tr><td>8、陪玩平台</td><td>真人陪玩师 + AI智能人 全栈项目实战</td><td class="tdy">6天</td></tr>
+</tbody><tfoot><tr><td colspan="2"><strong>第二阶段合计</strong></td><td class="tdy"><strong>35天</strong></td></tr></tfoot></table>
+
+<table class="tbl p3tbl"><caption>第三阶段：微服务 & SpringAIAlibaba（33天）</caption><thead><tr><th>分类</th><th>知识点</th><th class="tdy">天数</th></tr></thead><tbody>
+<tr><td>1、SpringCloudAlibaba</td><td>Docker进阶 + 微服务概念 + Nacos + LoadBalancer + OpenFeign + Gateway + Sentinel + Seata + SpringSecurity（9个子模块）</td><td class="tdy">5天</td></tr>
+<tr><td>2、中间件</td><td>Redis高级/集群  + ElasticSearch + RocketMQ + ShardingJDBC</td><td class="tdy">7天</td></tr>
+<tr><td>3、Spring AI Alibaba Agent</td><td>入门 / Tools / Advisor / Milvus / RAG-ES / RAG-Graph / RAG-Agentic / RAG优化 / ETL / Wiki / MCP / ChatMemory / 多模态 / Agent决策 / Function Calling / Multi-Agent</td><td class="tdy">13天</td></tr>
+<tr><td>4、短剧项目</td><td>短剧服务 + AI智能推荐 + 剧情分析 + MCP扩展</td><td class="tdy">8天</td></tr>
+</tbody><tfoot><tr><td colspan="2"><strong>第三阶段合计</strong></td><td class="tdy"><strong>33天</strong></td></tr></tfoot></table>
+
+<table class="tbl p4tbl"><caption>第四阶段：Python & 智能体（30天）</caption><thead><tr><th>分类</th><th>知识点</th><th class="tdy">天数</th></tr></thead><tbody>
+<tr><td>1、Python核心</td><td>入门/基础/分支循环/字符串列表/字典元组/函数/文件/面向对象（8个子模块）</td><td class="tdy">5天</td></tr>
+<tr><td>2、LangChain框架</td><td>概述 / Model I/O / Chains+LCEL / Memory / Agents / Retrieval / 电商问答实战（7个子模块）</td><td class="tdy">9天</td></tr>
+<tr><td>3、LangGraph框架</td><td>入门 / 核心要素(含条件边) / 图构建 / Memory / Agents / 流式输出 / 售后Agent实战（7个子模块）</td><td class="tdy">9天</td></tr>
+<tr><td>4、智能体平台实战</td><td>企业私有知识库搭建</td><td class="tdy">4天</td></tr>
+<tr><td>5、面试辅导</td><td></td><td class="tdy">1天</td></tr>
+<tr><td>6、模拟面试</td><td></td><td class="tdy">2天</td></tr>
+</tbody><tfoot><tr><td colspan="2"><strong>第四阶段合计</strong></td><td class="tdy"><strong>30天</strong></td></tr></tfoot></table>
+
+<table class="tbl total"><thead><tr><th>阶段</th><th>天数</th><th>核心主题</th></tr></thead><tbody>
+<tr class="sum-total"><td>第一阶段</td><td class="tdy">33天</td><td>Java 筑基（语法/OOP/API/集合/IO/多线程/反射/MySQL/JDBC）</td></tr>
+<tr class="sum-total"><td>第二阶段</td><td class="tdy">35天</td><td>Web 全栈（SpringBoot/MP/Redis/JWT/Vue3/Docker/AI入门）</td></tr>
+<tr class="sum-total"><td>第三阶段</td><td class="tdy">33天</td><td>微服务 + AI Agent（CloudAlibaba/RocketMQ/ES/Spring AI全链路/短剧项目）</td></tr>
+<tr class="sum-total"><td>第四阶段</td><td class="tdy">30天</td><td>Python 智能体（Python语法/LangChain/LangGraph/平台实战）</td></tr>
+</tbody><tfoot class="grand"><tr><td><strong>总计</strong></td><td class="tdy"><strong>131天</strong></td><td>约 6 个月（平均每月23天）</td></tr></tfoot></table>
+</div>
+</div></body></html>
